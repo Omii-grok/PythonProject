@@ -1,16 +1,17 @@
-# This is a sample Python script.
+print("Discount calculator (10% off with code SAVE10)")
 
-# Press Ctrl+F5 to execute it or replace it with your code.
-# Press Double Shift to search everywhere for classes, files, tool windows, actions, and settings.
+cost_input = input("Enter original cost: ").strip()
+code_input = input("Enter discount code: ").strip().upper()
 
+try:
+    cost = float(cost_input)
+except ValueError:
+    print("Invalid cost. Please enter a number.")
+else:
+    discount_rate = 0.10 if code_input == "SAVE10" else 0.0
+    discount_amount = cost * discount_rate
+    final_total = cost - discount_amount
 
-def print_hi(name):
-    # Use a breakpoint in the code line below to debug your script.
-    print(f'Hi, {name}')  # Press F9 to toggle the breakpoint.
-
-
-# Press the green button in the gutter to run the script.
-if __name__ == '__main__':
-    print_hi('PyCharm')
-
-# See PyCharm help at https://www.jetbrains.com/help/pycharm/
+    print(f"Original: {cost:.2f}")
+    print(f"Discount: {discount_amount:.2f}")
+    print(f"Total: {final_total:.2f}")
